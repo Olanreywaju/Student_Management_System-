@@ -11,6 +11,7 @@ exports.createStudent = async (req,res) => {
     }
 }
 
+
 exports.getAStudent = async (req,res)=>{
     try {
         const {id} = req.params
@@ -26,7 +27,7 @@ exports.getAStudent = async (req,res)=>{
     }
 }
 
-exports.getAllStudent = async(req,res)=>{
+exports.getAllStudent = async(req,res) => {
     try {
         // const {fullName, email, stack, gender, centre} = req.body
         const student = await Student.findAll()
@@ -37,6 +38,61 @@ exports.getAllStudent = async(req,res)=>{
     } catch (error) {
         res.status(500).json({
             error: error.message
+        })
+    }
+}
+
+exports.updateStudent = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const student = await Student.findByPk(id);
+    console.log(student);
+    if (!student) {
+      return res.status(404).json({
+        message: `Student with the ${id} is not found `,
+      });
+    }
+    const { fullName, stack, gender, centre, email } = req.body;
+    const updateStudent = await student.update({
+      fullName,
+      stack,
+      gender,
+      centre,
+      email,
+    });
+    console.log(updateStudent);
+
+    res.status(200).json({
+      message: `Student with id ${id} updated successfully`,
+      data: updateStudent,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: error.messsage,
+    });
+  }
+};
+
+
+exports.deleteOneStudent = async (res, req) => {
+       if (deleteStudent) {
+        return res.status(400).json({
+            message: `Student not deleted`,
+            data: deleteStudent
+        })
+       } try {
+       const {id} = req.params;
+       const deleteStudent = await Student.destroy({
+        where: {
+            id:id},
+       });
+       res.status(200).json({
+        message: 'Student deleted successfully',
+        data: deleteStudent
+       })
+    } catch (error) {
+        res.status(500).json({
+            message: error.message
         })
     }
 }
